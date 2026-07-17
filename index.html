@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result Generator 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  body { font-family: sans-serif; background: #eee; padding: 20px; }
+  .card { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+  input { width: 45%; padding: 8px; margin: 5px 0; border: 1px solid #aaa; }
+  button { background: #006633; color: white; border: none; padding: 12px; width: 100%; cursor: pointer; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { border: 1px solid #999; padding: 8px; text-align: center; }
+  h2 { text-align: center; color: #006633; }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainArea">
+  <h2>Result Generator 2026</h2>
+  <input type="text" id="stuName" placeholder="Student Name" style="width: 95%;">
+  <input type="text" id="stuRoll" placeholder="Roll No">
+  <input type="text" id="stuGpa" placeholder="Total GPA">
+  
+  <div id="subFields">
+    <p><b>Add Subjects & Grades:</b></p>
+    <input type="text" class="sName" value="Bengali"> <input type="text" class="sGrade" placeholder="Grade">
+    <input type="text" class="sName" value="English"> <input type="text" class="sGrade" placeholder="Grade">
+    <input type="text" class="sName" value="Mathematics"> <input type="text" class="sGrade" placeholder="Grade">
+  </div>
+  
+  <button onclick="makeResult()">Generate & Download PDF</button>
+
+  <div id="printArea" style="display:none; padding-top:20px;">
+    <h3>Ministry of Education - Result 2026</h3>
+    <p>Name: <span id="pName"></span> | Roll: <span id="pRoll"></span> | GPA: <span id="pGpa"></span></p>
+    <table>
+      <thead><tr><th>Subject</th><th>Grade</th></tr></thead>
+      <tbody id="pTable"></tbody>
+    </table>
+    <p style="font-size:12px; margin-top:20px;">Authored by: Junied Hossain</p>
+  </div>
+</div>
+
+<script>
+function makeResult() {
+  document.getElementById('pName').innerText = document.getElementById('stuName').value;
+  document.getElementById('pRoll').innerText = document.getElementById('stuRoll').value;
+  document.getElementById('pGpa').innerText = document.getElementById('stuGpa').value;
+  
+  let tbody = document.getElementById('pTable');
+  tbody.innerHTML = "";
+  let names = document.getElementsByClassName('sName');
+  let grades = document.getElementsByClassName('sGrade');
+  
+  for(let i=0; i<names.length; i++) {
+    if(names[i].value) {
+      tbody.innerHTML += `<tr><td>${names[i].value}</td><td>${grades[i].value}</td></tr>`;
+    }
+  }
+  
+  document.getElementById('printArea').style.display = 'block';
+  html2pdf().from(document.getElementById('printArea')).save('Result_2026.pdf');
+}
+</script>
+</body>
+</html>
